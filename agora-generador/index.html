@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agora Place · Crear situación</title>
+<style>
+:root{--navy:#073f5b;--gold:#c99b43;--ink:#153b50;--cream:#fffaf4;--pink:#f8dedd;--blue:#e1eff8;--green:#e2efe2}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:transparent;padding:14px}
+.panel{max-width:1100px;margin:auto;background:rgba(255,250,244,.98);border:2px solid rgba(7,63,91,.1);border-radius:28px;padding:24px;box-shadow:0 15px 45px rgba(20,45,60,.15)}
+.brand{text-align:center;font-size:12px;font-weight:800;letter-spacing:3px;color:var(--navy)}
+h1{text-align:center;color:var(--navy);margin:7px 0 3px;font-size:clamp(25px,4vw,39px)} .sub{text-align:center;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{border-radius:22px;padding:17px;text-align:center;border:2px solid rgba(7,63,91,.08)} .card:nth-child(1){background:var(--pink)} .card:nth-child(2){background:var(--blue)} .card:nth-child(3){background:var(--green)}
+h2{font-size:19px;color:var(--navy);margin:3px 0 10px}
+.num{width:92px;height:92px;border-radius:23px;border:4px solid var(--navy);background:#fff;margin:0 auto 12px;display:grid;place-items:center;font-size:55px;font-weight:900;color:var(--navy)}
+.result{background:rgba(255,255,255,.78);border-radius:15px;padding:13px;min-height:88px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1.3;font-weight:600}
+button{border:0;border-radius:999px;background:var(--navy);color:white;font-weight:800;cursor:pointer;padding:13px 22px;font-size:15px;box-shadow:0 5px 0 #032b3e}
+.actions{text-align:center;margin-top:20px} #all{background:var(--gold);color:#17394b;box-shadow:0 5px 0 #99732f;font-size:17px;padding:15px 30px}
+.tip{text-align:center;font-size:13px;color:#5a737f;margin:16px 0 0}
+.rolling{animation:pulse .1s linear infinite alternate} @keyframes pulse{to{transform:scale(.96);opacity:.7}}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main class="panel">
+<div class="brand">AGORA PLACE · ENTRE TIENDAS</div>
+<h1>CREAR SITUACIÓN</h1>
+<p class="sub">Solo la persona que interpreta a la clienta debe leer esta pantalla.</p>
+<section class="grid">
+<article class="card"><h2>👤 ¿QUIÉN SOY?</h2><div class="num" id="n1">?</div><div class="result" id="r1">Pulsa «Crear situación»</div></article>
+<article class="card"><h2>🔎 ¿QUÉ NECESITO?</h2><div class="num" id="n2">?</div><div class="result" id="r2">Pulsa «Crear situación»</div></article>
+<article class="card"><h2>📋 CONDICIÓN</h2><div class="num" id="n3">?</div><div class="result" id="r3">Pulsa «Crear situación»</div></article>
+</section>
+<div class="actions"><button id="all">🎲 CREAR SITUACIÓN</button></div>
+<p class="tip">Memoriza tu personaje, cierra esta ventana y empieza la conversación sin revelar toda la información de golpe.</p>
+</main>
+<script>
+const data=[["Amable y conversadora.", "Tímida; te cuesta explicar lo que buscas.", "Muy decidida; crees saber exactamente lo que quieres.", "Indecisa; dudas entre varias opciones.", "Tienes prisa y quieres ir al grano.", "Te gusta que te asesoren.", "Prefieres mirar tranquilamente antes de pedir ayuda.", "Eres muy exigente con lo que compras.", "Vienes de muy buen humor y tienes ganas de conversar.", "No te gusta sentir que intentan venderte algo."],["Necesitas ropa para una entrevista de trabajo.", "Buscas un regalo, pero no sabes exactamente qué comprar.", "Tienes una celebración próximamente.", "Quieres renovar parte de tu ropa para trabajar.", "Has visto algo en el escaparate que te ha gustado.", "Necesitas cambiar una compra anterior.", "Buscas ropa cómoda para un viaje.", "Necesitas un conjunto para una cena especial.", "Has entrado simplemente a mirar.", "Necesitas ropa nueva, pero todavía no sabes qué estilo buscas."],["No quieres gastar más de 40 €.", "Tienes bastante prisa.", "No tienes clara tu talla.", "Hay un color que no quieres bajo ningún concepto.", "Te cuesta mucho decidirte.", "Has visto algo parecido más barato en otra tienda.", "Necesitas llevártelo hoy.", "Tienes una idea muy concreta de lo que quieres.", "Podrías gastar más de lo previsto si realmente merece la pena.", "Una mala experiencia anterior hace que estés algo desconfiada."]];
+function r10(){const a=new Uint32Array(1),l=Math.floor(0x100000000/10)*10;do{crypto.getRandomValues(a)}while(a[0]>=l);return a[0]%10+1}
+function create(){
+ const b=document.getElementById('all'); b.disabled=true;
+ let done=0;
+ [1,2,3].forEach((k,j)=>{
+  const n=document.getElementById('n'+k),r=document.getElementById('r'+k); n.classList.add('rolling'); r.textContent='…';
+  let ticks=0; const x=setInterval(()=>{n.textContent=r10(); if(++ticks>=10){clearInterval(x);const v=r10();n.textContent=v;n.classList.remove('rolling');r.textContent=data[j][v-1];if(++done===3)b.disabled=false}},60+j*7);
+ });
+}
+document.getElementById('all').addEventListener('click',create);
+</script></body></html>

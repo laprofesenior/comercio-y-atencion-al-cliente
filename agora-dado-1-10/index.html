@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agora Place · Número de situación</title>
+<style>
+  :root{
+    --navy:#063f5c;
+    --navy2:#0b5573;
+    --gold:#c99b43;
+    --cream:#fffaf4;
+    --ink:#153b50;
+    --soft:#f5eee6;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    display:grid;place-items:center;
+    font-family:Arial,Helvetica,sans-serif;
+    background:transparent;
+    color:var(--ink);
+  }
+  .card{
+    width:min(720px,96vw);
+    min-height:min(500px,94vh);
+    padding:34px 34px 28px;
+    background:rgba(255,250,244,.98);
+    border:2px solid rgba(6,63,92,.12);
+    border-radius:30px;
+    box-shadow:0 18px 50px rgba(22,43,54,.16);
+    text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .brand{
+    font-size:14px;font-weight:800;letter-spacing:3px;
+    color:var(--navy);margin-bottom:9px
+  }
+  h1{
+    margin:0;font-size:clamp(25px,5vw,42px);line-height:1;
+    color:var(--navy)
+  }
+  .rule{width:70px;height:4px;background:var(--gold);border-radius:4px;margin:16px auto 8px}
+  .hint{margin:6px 0 16px;font-size:clamp(14px,2.4vw,18px)}
+  .number{
+    width:180px;height:180px;border-radius:34px;
+    display:grid;place-items:center;
+    background:white;border:5px solid var(--navy);
+    color:var(--navy);
+    font-size:100px;font-weight:900;line-height:1;
+    box-shadow:0 10px 24px rgba(6,63,92,.13);
+    margin:12px 0 22px;
+    font-variant-numeric:tabular-nums;
+  }
+  .number.rolling{animation:pulse .12s linear infinite alternate}
+  @keyframes pulse{to{transform:scale(.96);opacity:.72}}
+  button{
+    appearance:none;border:0;border-radius:999px;
+    background:var(--navy);color:white;
+    padding:16px 38px;font-size:19px;font-weight:800;
+    cursor:pointer;box-shadow:0 7px 0 #032b3e;
+    transition:transform .08s,box-shadow .08s,background .15s;
+  }
+  button:hover{background:var(--navy2)}
+  button:active{transform:translateY(4px);box-shadow:0 3px 0 #032b3e}
+  .foot{
+    margin-top:20px;font-size:13px;color:#55717f
+  }
+  @media(max-height:520px){
+    .card{min-height:94vh;padding:16px}
+    .number{width:130px;height:130px;font-size:75px;margin:8px 0 14px}
+    .foot{margin-top:12px}
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">AGORA PLACE · SHOPPING CENTRE</div>
+    <h1>NÚMERO DE SITUACIÓN</h1>
+    <div class="rule"></div>
+    <p class="hint">Pulsa el botón y obtén un número del 1 al 10.</p>
+    <div id="number" class="number" aria-live="polite">?</div>
+    <button id="roll" type="button">🎲&nbsp;&nbsp;TIRAR</button>
+    <div class="foot">Usa el número obtenido en la sección correspondiente de la simulación.</div>
+  </main>
+<script>
+const number = document.getElementById('number');
+const roll = document.getElementById('roll');
+let busy = false;
+
+function random10(){
+  // Rejection sampling avoids modulo bias.
+  const a = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / 10) * 10;
+  do { crypto.getRandomValues(a); } while (a[0] >= limit);
+  return (a[0] % 10) + 1;
+}
+
+roll.addEventListener('click', () => {
+  if (busy) return;
+  busy = true;
+  roll.disabled = true;
+  number.classList.add('rolling');
+  let ticks = 0;
+  const timer = setInterval(() => {
+    number.textContent = random10();
+    ticks++;
+    if (ticks >= 12) {
+      clearInterval(timer);
+      number.textContent = random10();
+      number.classList.remove('rolling');
+      roll.textContent = '🎲  VOLVER A TIRAR';
+      roll.disabled = false;
+      busy = false;
+    }
+  }, 65);
+});
+</script>
+</body>
+</html>

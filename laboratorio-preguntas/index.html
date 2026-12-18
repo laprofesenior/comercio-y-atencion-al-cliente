@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de preguntas profesionales</title>
+<style>
+:root{--bg:#f5f3ed;--card:#fff;--ink:#20302d;--muted:#66716e;--accent:#176b68;--soft:#dcebea;--gold:#b58a3a;--ok:#2f7558;--line:#d9dedb}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:var(--accent);color:white;padding:26px 20px} header .wrap{max-width:1050px;margin:auto}
+h1{margin:0 0 5px;font-size:clamp(26px,4vw,42px)} header p{margin:0;opacity:.9}
+nav{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{max-width:1050px;margin:auto;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--accent);color:white}
+button.secondary{background:var(--soft);color:var(--ink)} button.gold{background:var(--gold)}
+main{max-width:1050px;margin:24px auto;padding:0 16px 60px}
+section{display:none}.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #0000000a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.type{border-left:5px solid var(--accent)} .type h3{margin:0 0 6px}
+.big{font-size:1.25rem;font-weight:800}.client{font-size:1.45rem;padding:18px;border-radius:12px;background:#f0f5f4}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--soft);font-size:.85rem;font-weight:700;margin:3px}
+textarea,input,select{width:100%;padding:12px;border:1px solid #aeb9b5;border-radius:9px;font:inherit;background:white}
+.feedback{margin-top:12px;padding:12px;border-radius:10px;background:#eef5ef;display:none}
+.secret{border:2px dashed var(--gold);background:#fffaf0}.hiddenInfo{filter:blur(8px);user-select:none;transition:.2s}.revealed{filter:none}
+.checks label{display:block;padding:6px 0}.scenarioBtn{min-height:74px;font-size:1rem}
+.progress{height:12px;background:#e5e8e6;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.callout{background:#20302d;color:white;padding:18px;border-radius:14px;font-size:1.15rem;text-align:center;font-weight:800}
+.small{font-size:.9rem;color:var(--muted)} hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media print{nav,button{display:none!important} section{display:block!important}.hiddenInfo{filter:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Laboratorio de preguntas profesionales</h1><p>Atención al cliente y venta · Preguntar para comprender antes de proponer</p></div></header>
+<nav><div class="wrap">
+<button class="secondary" onclick="show('theory')">1 · Teoría</button>
+<button class="secondary" onclick="show('create')">2 · Crear preguntas</button>
+<button class="secondary" onclick="show('thread')">3 · Tira del hilo</button>
+<button class="secondary" onclick="show('roles')">4 · Role-play</button>
+</div></nav>
+<main>
+<section id="theory" class="active">
+<div class="callout">NO PREGUNTAMOS POR PREGUNTAR. PREGUNTAMOS PORQUE NOS FALTA INFORMACIÓN.</div>
+<div class="card"><h2>La ruta de una buena atención</h2><p class="big">¿Qué sé? → ¿Qué me falta saber? → ¿Qué puedo preguntar? → ¿Ya tengo suficiente información? → Propongo.</p><p>No se trata de interrogar. A veces bastará una pregunta; otras situaciones necesitan varias.</p></div>
+<div class="grid">
+<div class="card type"><h3>Abierta · descubrir</h3><p>Hace hablar a la clienta.</p><b>¿Para qué lo necesitas?</b></div>
+<div class="card type"><h3>Cerrada · concretar</h3><p>Obtiene un dato preciso.</p><b>¿Lo necesitas para hoy?</b></div>
+<div class="card type"><h3>Profundización</h3><p>Tira del hilo de algo que ha dicho.</p><b>¿Qué significa “cómodo” para ti?</b></div>
+<div class="card type"><h3>Aclaración</h3><p>Evita interpretar o suponer.</p><b>Cuando dices económico, ¿qué presupuesto tienes?</b></div>
+<div class="card type"><h3>Alternativa</h3><p>Ayuda a acotar opciones.</p><b>¿Lo prefieres liso o estampado?</b></div>
+<div class="card type"><h3>Confirmación</h3><p>Comprueba que hemos entendido.</p><b>Entonces buscas algo ligero y resistente, ¿correcto?</b></div>
+<div class="card type"><h3>Avance</h3><p>Pasa de investigar a proponer.</p><b>¿Quieres que te enseñe dos opciones?</b></div>
+</div>
+<div class="card"><h2>Salvavidas si te quedas en blanco</h2><p><span class="badge">¿QUÉ?</span><span class="badge">¿PARA QUÉ?</span><span class="badge">¿CÓMO?</span><span class="badge">¿QUÉ PREFIERES?</span><span class="badge">¿QUÉ ES IMPORTANTE PARA TI?</span></p></div>
+</section>
+
+<section id="create">
+<div class="card"><h2>Construye la pregunta</h2><p id="goal" class="big"></p><div class="client" id="starter"></div><p><textarea id="qinput" rows="2" placeholder="Escribe aquí una pregunta que podrías hacer..."></textarea></p><button onclick="hint()">Necesito una pista</button> <button class="gold" onclick="example()">Ver posibles preguntas</button><div id="fb" class="feedback"></div><hr><button onclick="newCreate()">Otra situación</button></div>
+<div class="card"><h3>Recuerda</h3><p>No buscamos una frase exacta. Puede haber muchas preguntas válidas. Pregúntate: <b>¿qué información conseguiría con mi pregunta?</b></p></div>
+</section>
+
+<section id="thread">
+<div class="card"><h2>Tira del hilo</h2><p>Lee lo que dice la clienta. Antes de preguntar, piensa: <b>¿qué me falta saber ahora?</b></p><div class="client" id="threadLine"></div><p><textarea id="threadQ" rows="2" placeholder="¿Qué preguntarías ahora?"></textarea></p><button onclick="threadHint()">Pista</button> <button class="gold" onclick="nextThread()">Hacer la pregunta y escuchar</button><div id="threadFb" class="feedback"></div><p class="small">La respuesta siguiente representa una posible continuación de la conversación. En una conversación real dependerá de lo que preguntes.</p><div class="progress"><span id="bar"></span></div><p><button onclick="newThread()">Nueva conversación</button></p></div>
+</section>
+
+<section id="roles">
+<div class="card"><h2>Role-play · No vendas todavía</h2><p>Elegid escenario o dejad que el programa lo sortee.</p><div class="grid" id="scenarioButtons"></div><p><button class="gold" onclick="randomRole()">Sorpréndeme</button></p></div>
+<div id="roleArea" style="display:none">
+<div class="card"><span class="badge" id="scene"></span><h2>Frase de entrada de la clienta</h2><div class="client" id="opening"></div></div>
+<div class="grid">
+<div class="card secret"><h2>CLIENTA · Información secreta</h2><p class="small">La vendedora no puede mirar. No cuentes estos datos espontáneamente: deja que los descubra preguntando.</p><div id="secret" class="hiddenInfo"></div><p><button onclick="toggleSecret()">Mostrar / ocultar</button></p></div>
+<div class="card"><h2>PROFESIONAL</h2><p><b>Misión:</b> descubre la información necesaria antes de recomendar.</p><div class="callout" id="sellSignal">NO VENDAS TODAVÍA</div><p class="small">No necesitas hacer todas las preguntas posibles. Cuando creas que ya comprendes suficientemente la necesidad, puedes proponer.</p><button onclick="readySell()">Creo que ya puedo proponer</button></div>
+</div>
+<div class="grid">
+<div class="card checks"><h2>OBSERVADORA 1 · Preguntas</h2><label><input type="checkbox"> Ha hecho preguntas abiertas</label><label><input type="checkbox"> Ha profundizado en alguna respuesta</label><label><input type="checkbox"> Ha aclarado algo ambiguo</label><label><input type="checkbox"> Ha confirmado lo entendido</label><label><input type="checkbox"> No ha convertido la conversación en un interrogatorio</label><p><b>Una pregunta que yo habría hecho:</b></p><input></div>
+<div class="card checks"><h2>OBSERVADORA 2 · Información</h2><label><input type="checkbox"> Ha descubierto para qué lo necesita</label><label><input type="checkbox"> Ha descubierto preferencias relevantes</label><label><input type="checkbox"> Ha detectado alguna limitación importante</label><label><input type="checkbox"> Ha evitado suponer</label><label><input type="checkbox"> Ha sabido cuándo dejar de preguntar</label><p><b>Algo que faltó descubrir:</b></p><input></div>
+</div>
+<div class="card"><button onclick="randomRole()">Nueva situación</button> <button class="secondary" onclick="resetChecks()">Cambiar roles y repetir</button></div>
+</div>
+</section>
+</main>
+<script>
+const createCases=[
+{g:"Descubre PARA QUÉ lo necesita.",s:"«Estoy buscando una chaqueta.»",h:"Empieza por: ¿Para qué...?",e:"¿Para qué ocasión necesitas la chaqueta? · ¿Cuándo piensas utilizarla?"},
+{g:"Descubre qué significa una palabra poco concreta.",s:"«Quiero unos zapatos cómodos.»",h:"Pregunta qué significa “cómodos” para esa persona.",e:"¿Qué es importante para ti para que un zapato sea cómodo? · ¿Vas a estar muchas horas de pie?"},
+{g:"Descubre el PRESUPUESTO sin darlo por supuesto.",s:"«Busco un ordenador que no sea muy caro.»",h:"Aclara qué significa “no muy caro”.",e:"¿Qué presupuesto tienes aproximadamente? · ¿Entre qué precios te gustaría moverte?"},
+{g:"Descubre las PREFERENCIAS.",s:"«Quiero reservar una habitación.»",h:"Pregunta cómo le gustaría que fuera.",e:"¿Tienes alguna preferencia para la habitación? · ¿Prefieres cama doble o dos camas?"},
+{g:"Descubre información necesaria antes de aconsejar.",s:"«Necesito pintura para casa.»",h:"Piensa primero: ¿dónde va a pintar?",e:"¿Qué superficie quieres pintar? · ¿Es interior o exterior?"},
+{g:"Decide si realmente hace falta preguntar mucho.",s:"«Un café solo, para llevar, por favor.»",h:"Quizá ya tienes casi toda la información.",e:"Podrías confirmar el tamaño si hay varias opciones. También puede ser correcto atender directamente si no falta ningún dato necesario."}
+];
+const threads=[
+["«Busco unos zapatos cómodos.»","«Son para trabajar.»","«Paso unas ocho horas de pie.»","«Prefiero que no sean muy pesados.»","«No quisiera gastar más de 70 €.»"],
+["«Necesito un portátil.»","«Es para estudiar diseño gráfico.»","«Lo llevaré cada día en transporte público.»","«Usaré programas de edición y diseño.»","«Mi presupuesto ronda los 900 €.»"],
+["«Quiero una mesa.»","«Es para una terraza pequeña.»","«Estará siempre en el exterior.»","«No quiero hacer mucho mantenimiento.»","«Normalmente la utilizaremos dos personas.»"],
+["«Queremos cenar aquí.»","«Somos cuatro personas.»","«Una persona es celíaca.»","«Preferimos algo tranquilo.»","«Tenemos entradas para el teatro dentro de hora y media.»"]
+];
+const roles={
+"Ropa":[
+["«Busco unos pantalones negros.»",["Son para trabajar.","Pasas muchas horas sentada.","Prefieres cintura alta.","Quieres un tejido fácil de cuidar.","Máximo 45 €."]],
+["«Necesito una chaqueta.»",["Es para una celebración de tarde.","Ya tienes un vestido verde oscuro.","No quieres algo demasiado formal.","Te gustaría poder reutilizarla.","Máximo 80 €."]]],
+"Hotel":[
+["«Quisiera una habitación para el sábado.»",["Sois dos adultas.","Solo una noche.","Llegaréis cerca de las 23:00.","Queréis desayuno.","Una de vosotras tiene dificultad con las escaleras."]],
+["«Quiero reservar para tres noches.»",["Viajas sola por trabajo.","Necesitas buena conexión wifi.","Tendrás videollamadas.","Prefieres una habitación tranquila.","Necesitas factura."]]],
+"Cafetería":[
+["«Quiero tomar algo.»",["Te apetece algo caliente.","No tomas cafeína.","Prefieres poca azúcar.","Quieres sentarte un rato.","También tienes un poco de hambre."]],
+["«Quería un café.»",["Lo quieres con leche.","Prefieres bebida vegetal.","Lo quieres grande.","Es para llevar.","No quieres azúcar."]]],
+"Restaurante":[
+["«Queremos cenar aquí.»",["Sois tres.","Una persona es vegetariana.","Otra tiene alergia a los frutos secos.","Tenéis una hora para cenar.","Preferís compartir platos."]],
+["«¿Tenéis mesa?»",["Sois dos adultas y una niña.","La niña tiene 5 años.","Necesitáis trona para otro bebé que llegará después.","Queréis terraza si es posible.","Una persona usa silla de ruedas."]]],
+"Hipermercado":[
+["«Busco detergente.»",["Es para lavadora.","Lavas mucha ropa de color.","Una persona en casa tiene piel sensible.","Prefieres formato líquido.","Te importa que dure bastante."]],
+["«Necesito bombillas.»",["Son para una lámpara del salón.","Necesitas cuatro.","Quieres luz cálida.","La lámpara usa casquillo E27.","Quieres bajo consumo."]]],
+"Tecnología":[
+["«Necesito un ordenador.»",["Es para tu hija.","Empieza un ciclo de diseño gráfico.","Lo llevará diariamente.","Usará programas exigentes.","Máximo 900 €."]],
+["«Quiero cambiar de móvil.»",["Usas mucho la cámara.","No juegas.","Quieres buena batería.","No quieres un teléfono muy grande.","Máximo 500 €."]]],
+"Bricolaje":[
+["«Necesito pintura.»",["Es para un baño.","Hay bastante humedad.","La pared mide aproximadamente 12 m².","Quieres acabado mate.","Nunca has pintado antes."]],
+["«Necesito un taladro.»",["Es para pequeñas tareas domésticas.","Vas a perforar pared de ladrillo.","Lo usarás pocas veces.","No tienes brocas.","Prefieres algo sencillo de manejar."]]],
+"Regalos":[
+["«Busco un regalo.»",["Es para tu hermana.","Cumple 50 años.","Le gusta cocinar.","Ya tiene muchos utensilios.","Máximo 60 €."]],
+["«Necesito un detalle para alguien.»",["Es para una compañera de trabajo.","Se jubila.","No conoces demasiado sus gustos.","Participan varias personas.","Presupuesto conjunto: 100 €."]]]
+};
+function show(id){document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");scrollTo(0,0)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+let cc;
+function newCreate(){cc=pick(createCases);goal.textContent=cc.g;starter.textContent=cc.s;qinput.value="";fb.style.display="none"}
+function hint(){fb.textContent=cc.h;fb.style.display="block"}
+function example(){fb.innerHTML="<b>Posibles opciones:</b> "+cc.e+"<br><span class='small'>Compara tu pregunta: no tiene que ser idéntica.</span>";fb.style.display="block"}
+let ti=0,tc;
+function newThread(){tc=pick(threads);ti=0;threadLine.textContent=tc[0];threadQ.value="";threadFb.style.display="none";bar.style.width="0%"}
+function threadHint(){threadFb.textContent="Busca una palabra o dato de la respuesta del que todavía puedas saber más. Pregunta para qué, cómo, cuándo, qué prefiere o qué es importante.";threadFb.style.display="block"}
+function nextThread(){if(ti<tc.length-1){ti++;threadLine.textContent=tc[ti];threadQ.value="";threadFb.textContent="Bien: ahora vuelve a mirar la nueva información. ¿Qué dato te falta todavía?";threadFb.style.display="block";bar.style.width=(ti/(tc.length-1)*100)+"%"}else{threadFb.innerHTML="<b>Ya tienes bastante información.</b> Este es el momento de resumir lo entendido y proponer una opción, no de seguir preguntando por rutina.";threadFb.style.display="block"}}
+function buildButtons(){scenarioButtons.innerHTML="";Object.keys(roles).forEach(k=>{let b=document.createElement("button");b.className="scenarioBtn secondary";b.textContent=k;b.onclick=()=>loadRole(k);scenarioButtons.appendChild(b)})}
+function loadRole(k){let r=pick(roles[k]);scene.textContent=k;opening.textContent=r[0];secret.innerHTML="<ul>"+r[1].map(x=>"<li>"+x+"</li>").join("")+"</ul>";secret.className="hiddenInfo";sellSignal.textContent="NO VENDAS TODAVÍA";roleArea.style.display="block";resetChecks();roleArea.scrollIntoView({behavior:"smooth"})}
+function randomRole(){loadRole(pick(Object.keys(roles)))}
+function toggleSecret(){secret.classList.toggle("revealed")}
+function readySell(){sellSignal.textContent="PARA. RESUME LO QUE HAS ENTENDIDO. ¿TE FALTA ALGO IMPORTANTE? SI NO, AHORA PUEDES PROPONER."}
+function resetChecks(){document.querySelectorAll('#roles input[type="checkbox"]').forEach(x=>x.checked=false);document.querySelectorAll('#roles input[type="text"]').forEach(x=>x.value="")}
+buildButtons();newCreate();newThread();
+</script>
+</body>
+</html>
